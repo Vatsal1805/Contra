@@ -1,0 +1,114 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* Synesthesia Studio Global Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #0a0a0f;
+  cursor: none; /* Custom cursor active */
+}
+
+/* Smooth scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0,245,255,0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,245,255,0.4);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid rgba(0,245,255,0.7);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Prevent text selection on UI elements */
+button, [role="button"] {
+  user-select: none;
+}
+
+/* ── Toggle Switch ────────────────────────────────────────────── */
+.toggle-track {
+  position: relative;
+  width: 50px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  flex-shrink: 0;
+}
+
+.toggle-track.on {
+  background: linear-gradient(90deg, #00f5ff, #00d4e6);
+  box-shadow: 0 0 14px rgba(0, 245, 255, 0.45);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  background: white;
+  border-radius: 50%;
+  transition: left 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.toggle-track.on .toggle-thumb {
+  left: calc(100% - 26px);
+}
+
+/* ── Accordion ────────────────────────────────────────────────── */
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.accordion-header:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+.accordion-section {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.section-content {
+  animation: slideDown 0.3s ease-out;
+  overflow: hidden;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; }
+  to   { opacity: 1; max-height: 600px; }
+}

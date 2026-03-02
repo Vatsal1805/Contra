@@ -1,0 +1,924 @@
+{
+  "project": {
+    "name": "Synesthesia Studio",
+    "tagline": "Where Sound Becomes Sight",
+    "category": "Creative Audio-Visual Tool",
+    "target": "Winning Figma Make-a-thon Project"
+  },
+  
+  "design_system": {
+    "name": "Neon Noir Premium",
+    "type": "Dark Mode Glassmorphism",
+    
+    "colors": {
+      "background": {
+        "deep": "#0a0a0f",
+        "surface": "#14141f",
+        "elevated": "#1f1f2e",
+        "overlay": "rgba(10,10,15,0.8)"
+      },
+      "accents": {
+        "primary": "#00f5ff",
+        "secondary": "#ff00aa",
+        "tertiary": "#ffff00",
+        "quaternary": "#ff3366",
+        "success": "#00ff88",
+        "warning": "#ffaa00"
+      },
+      "text": {
+        "primary": "#ffffff",
+        "secondary": "rgba(255,255,255,0.7)",
+        "tertiary": "rgba(255,255,255,0.5)",
+        "disabled": "rgba(255,255,255,0.3)"
+      },
+      "borders": {
+        "subtle": "rgba(255,255,255,0.1)",
+        "glow": "rgba(0,245,255,0.3)",
+        "active": "rgba(0,245,255,0.8)"
+      },
+      "gradients": {
+        "hero": "linear-gradient(135deg, #00f5ff 0%, #ff00aa 50%, #ffff00 100%)",
+        "button": "linear-gradient(90deg, #00f5ff, #00d4e6)",
+        "card_hover": "0 20px 60px rgba(0,245,255,0.15), 0 0 0 1px rgba(0,245,255,0.2)",
+        "canvas_bg": "radial-gradient(ellipse at center, #1a0a2e 0%, #0a0a0f 70%)",
+        "sidebar": "linear-gradient(180deg, rgba(20,20,31,0.95), rgba(10,10,15,0.98))",
+        "shimmer": "linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)"
+      }
+    },
+    
+    "typography": {
+      "family": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "mono": "JetBrains Mono, 'Fira Code', monospace",
+      "scale": {
+        "hero": { "size": "72px", "weight": "800", "lineHeight": "1", "letterSpacing": "-0.02em" },
+        "h1": { "size": "48px", "weight": "700", "lineHeight": "1.1", "letterSpacing": "-0.01em" },
+        "h2": { "size": "32px", "weight": "600", "lineHeight": "1.2", "letterSpacing": "0" },
+        "h3": { "size": "24px", "weight": "600", "lineHeight": "1.3", "letterSpacing": "0" },
+        "body_large": { "size": "18px", "weight": "400", "lineHeight": "1.6", "letterSpacing": "0" },
+        "body": { "size": "16px", "weight": "400", "lineHeight": "1.6", "letterSpacing": "0" },
+        "label": { "size": "14px", "weight": "500", "lineHeight": "1.4", "letterSpacing": "0.05em" },
+        "caption": { "size": "12px", "weight": "400", "lineHeight": "1.4", "letterSpacing": "0.02em" }
+      }
+    },
+    
+    "spacing": {
+      "base": 8,
+      "scale": [4, 8, 16, 24, 32, 48, 64, 96, 128],
+      "names": ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl"]
+    },
+    
+    "border_radius": {
+      "sm": "8px",
+      "md": "12px",
+      "lg": "16px",
+      "xl": "24px",
+      "2xl": "32px",
+      "full": "9999px"
+    },
+    
+    "shadows": {
+      "sm": "0 1px 2px rgba(0,0,0,0.3)",
+      "md": "0 4px 12px rgba(0,0,0,0.4)",
+      "lg": "0 8px 24px rgba(0,0,0,0.5)",
+      "xl": "0 16px 48px rgba(0,0,0,0.6)",
+      "glow": "0 0 20px rgba(0,245,255,0.4)",
+      "glow_lg": "0 0 40px rgba(0,245,255,0.3)",
+      "inner": "inset 0 1px 1px rgba(255,255,255,0.1)"
+    },
+    
+    "animation": {
+      "durations": {
+        "instant": "0.1s",
+        "fast": "0.15s",
+        "normal": "0.3s",
+        "slow": "0.5s",
+        "slower": "0.8s",
+        "dramatic": "1.2s"
+      },
+      "easings": {
+        "smooth": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "bounce": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        "elastic": "cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+        "dramatic": "cubic-bezier(0.87, 0, 0.13, 1)",
+        "spring": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+      },
+      "stagger": {
+        "fast": "0.05s",
+        "normal": "0.1s",
+        "slow": "0.15s"
+      }
+    }
+  },
+
+  "technical_requirements": {
+    "stack": {
+      "frontend": "React 18+ with TypeScript",
+      "styling": "Tailwind CSS + CSS Modules",
+      "animation": "Framer Motion + GSAP",
+      "3d": "Three.js + React Three Fiber",
+      "audio": "Web Audio API + Tone.js",
+      "state": "Zustand + React Query",
+      "build": "Vite"
+    },
+    "performance": {
+      "target_fps": 60,
+      "particle_max": 5000,
+      "mobile_particle_max": 1500,
+      "texture_size": "2048x2048 max",
+      "code_splitting": true,
+      "lazy_loading": true,
+      "optimizations": [
+        "Use transform and opacity only for animations",
+        "Apply will-change strategically",
+        "Implement object pooling for particles",
+        "Use requestAnimationFrame for all loops",
+        "Debounce resize handlers",
+        "Throttle scroll events",
+        "Compress assets with WebP",
+        "Implement virtual scrolling for gallery"
+      ]
+    },
+    "browser_support": {
+      "chrome": "last 2 versions",
+      "firefox": "last 2 versions",
+      "safari": "last 2 versions",
+      "edge": "last 2 versions",
+      "mobile": "iOS Safari 14+, Chrome Android 90+"
+    },
+    "apis": {
+      "required": [
+        "Web Audio API (getUserMedia, AnalyserNode)",
+        "Canvas API (2D context for captures)",
+        "MediaRecorder API (video export)",
+        "WebGL (Three.js rendering)",
+        "File System Access API (optional save)",
+        "Clipboard API (share links)"
+      ],
+      "fallbacks": "Graceful degradation for unsupported APIs with user notifications"
+    }
+  },
+
+  "sections": [
+    {
+      "id": "hero",
+      "name": "Hero Landing Section",
+      "layout": "Full viewport height, centered content, layered background",
+      "components": [
+        {
+          "name": "Animated Background",
+          "type": "canvas_layer",
+          "properties": {
+            "base_gradient": "radial-gradient(ellipse at 20% 50%, #1a0a2e 0%, transparent 50%), radial-gradient(ellipse at 80% 50%, #0f1a2e 0%, transparent 50%), #0a0a0f",
+            "noise_overlay": "SVG filter turbulence, 3% opacity, animated",
+            "floating_shapes": [
+              { "type": "circle", "size": "300px", "color": "rgba(0,245,255,0.03)", "blur": "80px", "animation": "float_slow", "parallax_speed": 0.2 },
+              { "type": "triangle", "size": "200px", "color": "rgba(255,0,170,0.03)", "blur": "60px", "animation": "float_medium", "parallax_speed": 0.5 },
+              { "type": "hexagon", "size": "150px", "color": "rgba(255,255,0,0.02)", "blur": "40px", "animation": "float_fast", "parallax_speed": 0.8 }
+            ]
+          }
+        },
+        {
+          "name": "Title Block",
+          "type": "text_container",
+          "animation_sequence": [
+            { "element": "background", "animation": "fade_in", "duration": "0.5s", "delay": "0s" },
+            { "element": "shape_1", "animation": "scale_fade_bounce", "duration": "0.6s", "delay": "0.2s" },
+            { "element": "shape_2", "animation": "scale_fade_bounce", "duration": "0.6s", "delay": "0.3s" },
+            { "element": "shape_3", "animation": "scale_fade_bounce", "duration": "0.6s", "delay": "0.4s" },
+            { "element": "title", "animation": "typewriter_character", "speed": "40ms_per_char", "delay": "0.5s", "text": "Synesthesia Studio" },
+            { "element": "title_glow", "animation": "pulse_glow", "duration": "2s", "delay": "after_typewriter", "infinite": true },
+            { "element": "subtitle", "animation": "slide_up_fade", "distance": "30px", "duration": "0.6s", "delay": "0.8s" },
+            { "element": "divider", "animation": "width_expand", "from": "0%", "to": "100px", "duration": "0.4s", "delay": "1.0s" },
+            { "element": "cta_button", "animation": "scale_bounce", "from": "0.8", "to": "1", "duration": "0.5s", "delay": "1.2s" },
+            { "element": "scroll_indicator", "animation": "fade_bounce_loop", "duration": "2s", "delay": "1.5s", "infinite": true }
+          ]
+        },
+        {
+          "name": "CTA Button",
+          "type": "interactive_button",
+          "design": {
+            "background": "gradient(90deg, #00f5ff, #00d4e6)",
+            "padding": "20px 40px",
+            "border_radius": "full",
+            "text": "Start Creating",
+            "icon": "sparkles",
+            "shadow": "0 0 30px rgba(0,245,255,0.4), inset 0 1px 0 rgba(255,255,255,0.3)"
+          },
+          "interactions": {
+            "magnetic": { "radius": "50px", "strength": "0.3", "return_duration": "0.4s" },
+            "hover": { "scale": "1.05", "shadow_expand": "0 0 50px rgba(0,245,255,0.6)", "icon_shift": "translateX(4px)" },
+            "click": { "scale": "0.95", "ripple": "center_outward", "duration": "0.3s" },
+            "focus": { "ring": "0 0 0 3px rgba(0,245,255,0.5)", "ring_offset": "2px" }
+          }
+        },
+        {
+          "name": "Scroll Indicator",
+          "type": "animated_element",
+          "design": {
+            "icon": "chevron_down",
+            "color": "rgba(255,255,255,0.5)",
+            "text": "Scroll to explore"
+          },
+          "animation": {
+            "bounce": "translateY(0) → translateY(10px) → translateY(0)",
+            "duration": "1.5s",
+            "easing": "ease_in_out",
+            "infinite": true
+          }
+        }
+      ],
+      "scroll_effects": {
+        "parallax": [
+          { "element": "shape_1", "speed": -0.2, "direction": "vertical" },
+          { "element": "shape_2", "speed": -0.5, "direction": "vertical" },
+          { "element": "shape_3", "speed": -0.8, "direction": "vertical" }
+        ],
+        "fade_out": [
+          { "element": "title_block", "start": "0vh", "end": "50vh", "opacity": "1 → 0", "scale": "1 → 0.9" }
+        ]
+      }
+    },
+
+    {
+      "id": "navigation",
+      "name": "Glassmorphism Sidebar",
+      "layout": "Fixed left, 280px width, full height, z-index 100",
+      "responsive": {
+        "desktop": "Always visible",
+        "tablet": "Collapsible to 80px icon dock, expand on hover",
+        "mobile": "Hidden by default, slide-in from left via hamburger menu"
+      },
+      "components": [
+        {
+          "name": "Sidebar Container",
+          "type": "glass_panel",
+          "design": {
+            "background": "rgba(20,20,31,0.85)",
+            "backdrop_filter": "blur(20px)",
+            "border_right": "1px solid rgba(255,255,255,0.1)",
+            "padding": "24px"
+          },
+          "animation": {
+            "entrance": "slide_in_left",
+            "duration": "0.4s",
+            "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+          }
+        },
+        {
+          "name": "Logo Header",
+          "type": "brand_element",
+          "design": {
+            "icon": "gradient_circle",
+            "text": "Synesthesia",
+            "gradient": "#00f5ff to #ff00aa"
+          },
+          "animation": { "delay": "0.1s", "fade_in": true }
+        },
+        {
+          "name": "Navigation Items",
+          "type": "interactive_list",
+          "items": [
+            { "id": "studio", "icon": "zap", "label": "Studio", "active": true, "badge": null },
+            { "id": "gallery", "icon": "palette", "label": "Gallery", "active": false, "badge": "12" },
+            { "id": "settings", "icon": "settings", "label": "Settings", "active": false, "badge": null }
+          ],
+          "design": {
+            "padding": "12px 16px",
+            "border_radius": "12px",
+            "spacing": "8px"
+          },
+          "animations": {
+            "stagger_entrance": { "delay_between": "0.1s", "animation": "slide_right_fade" },
+            "hover": {
+              "background": "clip_path_inset_left_to_right",
+              "duration": "0.3s",
+              "icon_color": "#00f5ff",
+              "transform": "translateX(4px)"
+            },
+            "active": {
+              "left_border": "4px solid #00f5ff",
+              "border_glow": "0 0 10px rgba(0,245,255,0.5)",
+              "background": "rgba(0,245,255,0.1)",
+              "indicator_animation": "pulse_width"
+            }
+          }
+        },
+        {
+          "name": "User Profile Footer",
+          "type": "user_card",
+          "design": {
+            "avatar": "40px circle",
+            "name": "Current User",
+            "status": "Pro Member",
+            "status_color": "#00f5ff"
+          },
+          "animation": { "entrance": "slide_up", "delay": "0.5s" }
+        }
+      ]
+    },
+
+    {
+      "id": "studio_workspace",
+      "name": "Main Studio Interface",
+      "layout": "Split screen: 60% canvas, 40% controls, gap 24px",
+      "responsive": {
+        "desktop": "Side-by-side",
+        "tablet": "Canvas 70%, controls 30%",
+        "mobile": "Stacked, canvas full width, controls as bottom sheet"
+      },
+      "components": [
+        {
+          "name": "3D Canvas Container",
+          "type": "viewport",
+          "design": {
+            "border_radius": "24px",
+            "background": "gradient_canvas_bg",
+            "border": "1px solid rgba(255,255,255,0.1)",
+            "shadow": "0 25px 50px -12px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.1)",
+            "overflow": "hidden"
+          },
+          "effects": {
+            "gradient_border": {
+              "type": "conic_gradient",
+              "colors": ["transparent", "#00f5ff", "#ff00aa", "#ffff00", "transparent"],
+              "animation": "rotate 8s linear infinite",
+              "position": "absolute inset -2px z-behind"
+            },
+            "loading_state": {
+              "shimmer": "linear_gradient_animation 1.5s infinite",
+              "progress_ring": "svg_circle_stroke_animation"
+            }
+          },
+          "content": {
+            "type": "three_js_canvas",
+            "particle_system": {
+              "max_particles": 5000,
+              "mobile_max": 1500,
+              "geometry": "buffer_geometry",
+              "material": "shader_material",
+              "behaviors": ["audio_reactive", "physics_based", "mode_switchable"]
+            }
+          },
+          "interactions": {
+            "mouse_move": "parallax_camera_shift",
+            "click": "particle_burst_at_point",
+            "drag": "rotate_camera_orbit",
+            "scroll": "zoom_camera",
+            "pinch": "zoom_with_elastic_limits"
+          }
+        },
+        {
+          "name": "Control Deck",
+          "type": "scrollable_panel",
+          "design": {
+            "background": "rgba(20,20,31,0.6)",
+            "backdrop_filter": "blur(12px)",
+            "border_radius": "24px",
+            "padding": "24px",
+            "border": "1px solid rgba(255,255,255,0.05)"
+          },
+          "sections": [
+            {
+              "id": "power",
+              "name": "Audio Power",
+              "type": "toggle_section",
+              "component": {
+                "type": "power_switch",
+                "design": {
+                  "background_track": "rgba(255,255,255,0.1)",
+                  "active_background": "linear-gradient(90deg, #00f5ff, #00d4e6)",
+                  "thumb": "white circle with shadow",
+                  "led_indicator": "glows when active"
+                },
+                "animation": {
+                  "switch": "slide_with_spring 0.4s",
+                  "led_pulse": "2s infinite when on"
+                }
+              }
+            },
+            {
+              "id": "color_harmonies",
+              "name": "🎵 Color Harmonies",
+              "type": "accordion_grid",
+              "state": "expanded",
+              "component": {
+                "type": "selectable_cards",
+                "items": [
+                  { "id": "chromatic", "name": "Chromatic", "colors": ["#ff0000", "#ff8800", "#ffff00", "#00ff00", "#0000ff"], "description": "Full spectrum response" },
+                  { "id": "warm_sunset", "name": "Warm Sunset", "colors": ["#ff6b35", "#f7931e", "#ffd23f", "#ff006e", "#8338ec"], "description": "Evening warmth vibes" },
+                  { "id": "ocean_deep", "name": "Ocean Deep", "colors": ["#03045e", "#0077b6", "#00b4d8", "#90e0ef", "#caf0f8"], "description": "Underwater tranquility" },
+                  { "id": "neon_cyberpunk", "name": "Neon Cyberpunk", "colors": ["#ff00ff", "#00ffff", "#ffff00", "#ff0080", "#8000ff"], "description": "High contrast electric" },
+                  { "id": "monochrome", "name": "Monochrome", "colors": ["#ffffff", "#cccccc", "#999999", "#666666", "#333333"], "description": "Classic elegance" }
+                ],
+                "card_design": {
+                  "height": "80px",
+                  "border_radius": "12px",
+                  "padding": "16px",
+                  "background": "rgba(255,255,255,0.03)"
+                },
+                "animations": {
+                  "entrance": "stagger_fade_up 0.05s between cards",
+                  "hover": {
+                    "lift": "translateY(-8px)",
+                    "shadow": "0 20px 40px rgba(0,245,255,0.15)",
+                    "tilt": "perspective(1000px) rotateX(5deg) rotateY(5deg) based on cursor",
+                    "border": "1px solid rgba(0,245,255,0.3)",
+                    "duration": "0.3s",
+                    "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+                  },
+                  "select": {
+                    "border": "2px solid #00f5ff",
+                    "glow": "0 0 20px rgba(0,245,255,0.4)",
+                    "scale": "1.02",
+                    "checkmark": "scale_in_with_bounce"
+                  },
+                  "color_dots": {
+                    "layout": "horizontal row of 5",
+                    "size": "16px",
+                    "animation": "stagger_scale_in 0.05s each on card appear"
+                  }
+                }
+              }
+            },
+            {
+              "id": "mood_mixer",
+              "name": "🎚️ Mood Mixer",
+              "type": "accordion_section",
+              "state": "expanded",
+              "component": {
+                "type": "custom_sliders",
+                "sliders": [
+                  { "id": "intensity", "label": "Intensity", "min": 100, "max": 5000, "default": 2500, "unit": "particles" },
+                  { "id": "chaos", "label": "Chaos", "min": 0, "max": 100, "default": 30, "unit": "%" },
+                  { "id": "flow", "label": "Flow", "min": 0, "max": 100, "default": 70, "unit": "%" },
+                  { "id": "glow", "label": "Glow", "min": 0, "max": 100, "default": 50, "unit": "%" }
+                ],
+                "slider_design": {
+                  "track_height": "6px",
+                  "track_background": "rgba(255,255,255,0.1)",
+                  "track_fill": "linear-gradient(90deg, #00f5ff, #ff00aa)",
+                  "thumb_size": "20px",
+                  "thumb_background": "#ffffff",
+                  "thumb_shadow": "0 2px 10px rgba(0,0,0,0.3)"
+                },
+                "interactions": {
+                  "hover": {
+                    "thumb_scale": "1.3",
+                    "thumb_glow": "0 0 20px rgba(0,245,255,0.6)",
+                    "track_glow": "0 0 10px rgba(0,245,255,0.2)"
+                  },
+                  "drag": {
+                    "thumb_scale": "1.2",
+                    "tooltip_appear": "fade_in_above_thumb",
+                    "real_time_update": "canvas_responds_immediately with lerp 0.1"
+                  },
+                  "tooltip": {
+                    "design": "glassmorphism bubble with value",
+                    "animation": "scale_fade_in 0.15s",
+                    "follow_thumb": true
+                  }
+                },
+                "presets": {
+                  "buttons": ["Chill", "Party", "Focus", "Chaos"],
+                  "animation": "clicking preset animates all sliders simultaneously with stagger 0.1s and elastic easing"
+                }
+              }
+            },
+            {
+              "id": "synesthesia_modes",
+              "name": "🎭 Synesthesia Modes",
+              "type": "carousel_section",
+              "component": {
+                "type": "horizontal_snap_scroll",
+                "items": [
+                  { "id": "liquid", "icon": "waves", "name": "Liquid", "description": "Fluid dynamics simulation", "preview": "mini_animation_liquid" },
+                  { "id": "fireworks", "icon": "sparkles", "name": "Fireworks", "description": "Explosive beat-reactive bursts", "preview": "mini_animation_fireworks" },
+                  { "id": "constellation", "icon": "stars", "name": "Constellation", "description": "Geometric connecting lines", "preview": "mini_animation_constellation" },
+                  { "id": "biological", "icon": "dna", "name": "Biological", "description": "Swarming organic movement", "preview": "mini_animation_biological" }
+                ],
+                "card_design": {
+                  "width": "140px",
+                  "height": "160px",
+                  "border_radius": "16px",
+                  "snap_alignment": "center"
+                },
+                "animations": {
+                  "scroll": "smooth_snap_to_center",
+                  "active": {
+                    "scale": "1.1",
+                    "border": "2px solid #00f5ff",
+                    "background": "rgba(0,245,255,0.1)",
+                    "glow": "0 0 30px rgba(0,245,255,0.3)",
+                    "icon_animation": "bounce_subtle"
+                  },
+                  "inactive": {
+                    "scale": "1.0",
+                    "filter": "grayscale(0.3)",
+                    "opacity": "0.7"
+                  },
+                  "transition_between_modes": {
+                    "canvas_effect": "particle_dissolve_and_reform with noise_transition 1s",
+                    "ui_feedback": "mode_card_flashes_then_settles"
+                  }
+                }
+              }
+            },
+            {
+              "id": "capture",
+              "name": "Capture Moment",
+              "type": "action_section",
+              "component": {
+                "type": "shutter_button",
+                "design": {
+                  "outer_ring": "gradient rotating border",
+                  "inner_button": "80px circle, gradient background",
+                  "icon": "camera",
+                  "text": "Capture"
+                },
+                "interactions": {
+                  "hover": "outer_ring_rotates_faster, button_scale 1.05",
+                  "click": [
+                    "screen_flash_white_0.2s_fade",
+                    "shutter_sound_effect",
+                    "button_press_animation scale 0.9 then 1.1 bounce",
+                    "capture_processing_state"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "gallery",
+      "name": "Moments Gallery",
+      "layout": "Masonry grid, responsive columns, infinite scroll",
+      "entrance": "scroll_triggered_fade_up",
+      "components": [
+        {
+          "name": "Gallery Header",
+          "type": "sticky_header",
+          "design": {
+            "title": "Your Moments",
+            "count_badge": "animated_counter",
+            "view_toggle": ["Grid", "Timeline", "Compare"],
+            "sort_dropdown": ["Newest", "Oldest", "Color", "Mode"]
+          }
+        },
+        {
+          "name": "Moment Cards",
+          "type": "masonry_item",
+          "design": {
+            "aspect_ratio": "auto (preserved from capture)",
+            "border_radius": "16px",
+            "background": "rgba(20,20,31,0.8)",
+            "border": "1px solid rgba(255,255,255,0.05)"
+          },
+          "content": {
+            "thumbnail": "frozen_3d_frame",
+            "overlay": {
+              "top_left": "timestamp",
+              "top_right": "mode_icon",
+              "bottom": "gradient_overlay_with_info",
+              "center": "play_button (appears_on_hover)"
+            }
+          },
+          "animations": {
+            "entrance": {
+              "trigger": "intersection_observer threshold 0.2",
+              "animation": "fade_up_scale",
+              "stagger": "0.1s between cards",
+              "duration": "0.5s"
+            },
+            "hover": {
+              "lift": "translateY(-12px)",
+              "shadow": "0 30px 60px rgba(0,0,0,0.4)",
+              "tilt": "3d_perspective_follow_cursor",
+              "overlay": "fade_in_with_info",
+              "play_button": "scale_bounce_in",
+              "image": "subtle_zoom 1.05"
+            },
+            "actions": {
+              "delete": "slide_in_from_right on_hover, click_confirms_with_shake",
+              "share": "slide_in_from_right delay 0.05s",
+              "download": "slide_in_from_right delay 0.1s"
+            }
+          },
+          "interactions": {
+            "click": "open_lightbox_with_3d_flip_transition",
+            "long_press": "enter_selection_mode",
+            "drag": "reorder_with_ghost_preview"
+          }
+        },
+        {
+          "name": "Compare Mode",
+          "type": "feature_toggle",
+          "activation": "select_two_cards",
+          "view": "split_screen_with_animated_divider",
+          "divider": "draggable_with_line_drawing_animation",
+          "synchronization": "both_play_buttons_sync_playback"
+        },
+        {
+          "name": "Timeline View",
+          "type": "alternative_layout",
+          "design": "vertical_line_connecting_cards",
+          "animation": "line_draws_as_you_scroll",
+          "cards": "alternate_left_right_with_connecting_dots"
+        }
+      ]
+    },
+
+    {
+      "id": "export_modal",
+      "name": "Export Studio",
+      "trigger": "Export button or Share from gallery",
+      "design": {
+        "backdrop": "blur(20px) brightness(0.5)",
+        "modal": {
+          "width": "600px",
+          "border_radius": "32px",
+          "background": "rgba(20,20,31,0.95)",
+          "border": "1px solid rgba(255,255,255,0.1)",
+          "shadow": "0 50px 100px -20px rgba(0,0,0,0.7)"
+        }
+      },
+      "animation": {
+        "entrance": "backdrop_fade_in 0.3s, modal_scale_0.8_to_1_with_bounce 0.5s",
+        "exit": "modal_scale_1_to_0.9_fade, backdrop_fade_out 0.2s"
+      },
+      "content": {
+        "header": "Export Your Creation",
+        "preview": "selected_moment_thumbnail_with_play_overlay",
+        "options": [
+          {
+            "id": "gif",
+            "icon": "film",
+            "name": "Animated GIF",
+            "description": "Looping animation, 5 seconds",
+            "action": "Convert",
+            "animation_icon": "film_frames_cycle"
+          },
+          {
+            "id": "video",
+            "icon": "video",
+            "name": "Video (WebM)",
+            "description": "High quality with audio",
+            "action": "Record",
+            "animation_icon": "recording_pulse_red_dot"
+          },
+          {
+            "id": "3d",
+            "icon": "box",
+            "name": "3D Model",
+            "description": "GLTF/GLB format",
+            "action": "Extract",
+            "animation_icon": "box_rotates"
+          },
+          {
+            "id": "link",
+            "icon": "link",
+            "name": "Share Link",
+            "description": "Copy to clipboard",
+            "action": "Copy",
+            "animation_icon": "link_copies_then_checkmark"
+          }
+        ],
+        "card_design": {
+          "layout": "2x2_grid",
+          "hover": "lift_with_glow_border",
+          "click": "ripple_and_scale_down"
+        },
+        "progress_state": {
+          "design": "full_width_progress_bar_with_shimmer",
+          "percentage": "animated_counter_slot_machine_style",
+          "eta": "calculated_remaining_time"
+        },
+        "success_state": {
+          "animation": "confetti_burst_canvas",
+          "duration": "2s",
+          "action_button": "pulse_until_clicked",
+          "auto_close": "5s countdown"
+        }
+      }
+    },
+
+    {
+      "id": "settings",
+      "name": "Settings Panel",
+      "layout": "Tabbed interface: Audio, Display, Performance, About",
+      "components": [
+        {
+          "name": "Audio Settings",
+          "options": [
+            { "type": "dropdown", "label": "Input Device", "options": "available_microphones" },
+            { "type": "slider", "label": "Input Sensitivity", "min": 0, "max": 100 },
+            { "type": "toggle", "label": "Noise Suppression" },
+            { "type": "toggle", "label": "Audio Visualization in Background" }
+          ]
+        },
+        {
+          "name": "Display Settings",
+          "options": [
+            { "type": "toggle", "label": "Reduced Motion", "description": "Disable animations for accessibility" },
+            { "type": "toggle", "label": "High Contrast Mode" },
+            { "type": "select", "label": "Canvas Resolution", "options": ["SD (720p)", "HD (1080p)", "4K (2160p)"] },
+            { "type": "toggle", "label": "Show FPS Counter" }
+          ]
+        },
+        {
+          "name": "Performance Settings",
+          "options": [
+            { "type": "slider", "label": "Max Particle Count", "min": 500, "max": 5000, "step": 500 },
+            { "type": "toggle", "label": "Battery Saver Mode", "description": "Reduces effects when unplugged" },
+            { "type": "toggle", "label": "Hardware Acceleration" }
+          ]
+        }
+      ],
+      "design": "clean_forms_with_animated_focus_states",
+      "save_behavior": "auto_save_with_toast_confirmation"
+    }
+  ],
+
+  "global_features": {
+    "custom_cursor": {
+      "enabled": true,
+      "design": {
+        "default": "12px circle, cyan outline 2px, transparent fill",
+        "hover": "scale 1.5, fill with gradient, blend-mode difference",
+        "click": "shrink_to_8px_then_expand_ripple",
+        "drag": "grab_hand_icon_with_rotation",
+        "text": "I-beam_with_cyan_color"
+      },
+      "blend_mode": "difference",
+      "lag": "0.1s_follow_with_easing"
+    },
+    
+    "keyboard_shortcuts": {
+      "global": [
+        { "key": "?", "action": "show_shortcuts_modal" },
+        { "key": "Space", "action": "toggle_audio_playback" },
+        { "key": "ArrowLeft/Right", "action": "switch_synapse_mode" },
+        { "key": "S", "action": "save_current_view" },
+        { "key": "R", "action": "start_recording_10s" },
+        { "key": "C", "action": "capture_moment" },
+        { "key": "E", "action": "open_export_modal" },
+        { "key": "G", "action": "navigate_to_gallery" },
+        { "key": "1-4", "action": "select_color_palette_1_through_4" },
+        { "key": "Esc", "action": "close_modals_or_stop_audio" }
+      ],
+      "modal": "appears_with_typewriter_reveal_animation"
+    },
+    
+    "toast_notifications": {
+      "position": "top-right",
+      "stack": "max_3_with_stagger",
+      "design": "glassmorphism_slide_in",
+      "animations": {
+        "enter": "slide_from_right_with_fade 0.3s",
+        "exit": "slide_to_right_with_fade 0.2s",
+        "progress": "bottom_border_shrinks_indicating_timeout",
+        "hover": "pauses_timeout_progress"
+      },
+      "types": {
+        "success": { "icon": "check_circle", "color": "#00ff88", "sound": "pleasant_chime" },
+        "error": { "icon": "error_circle", "color": "#ff3366", "sound": "gentle_buzz" },
+        "info": { "icon": "info", "color": "#00f5ff", "sound": "soft_blip" },
+        "warning": { "icon": "warning", "color": "#ffaa00", "sound": "attention_ding" }
+      }
+    },
+    
+    "easter_eggs": [
+      {
+        "trigger": "konami_code",
+        "sequence": "ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight B A",
+        "effect": "party_mode_10s",
+        "description": "All UI elements dance to audio, rainbow gradients everywhere, particles explode in celebration"
+      },
+      {
+        "trigger": "triple_click_logo",
+        "effect": "developer_mode_overlay",
+        "description": "Shows FPS graph, particle count, memory usage, render time"
+      }
+    ],
+    
+    "accessibility": {
+      "reduced_motion": {
+        "trigger": "prefers-reduced-motion media query",
+        "effects": "disable_all_parallax, replace_slides_with_fades, instant_transitions, disable_3d_tilt"
+      },
+      "high_contrast": {
+        "trigger": "toggle or prefers-contrast",
+        "effects": "increase_border_widths, pure_black_and_white, remove_transparencies"
+      },
+      "screen_reader": {
+        "aria_labels": "all_interactive_elements",
+        "live_regions": "for_audio_visualization_updates",
+        "descriptions": "textual_representation_of_visual_data"
+      },
+      "focus_management": {
+        "visible_focus": "cyan_ring_with_scale_animation",
+        "focus_trap": "in_modals",
+        "skip_links": "to_main_content"
+      }
+    }
+  },
+
+  "responsive_breakpoints": {
+    "mobile": {
+      "width": "320px - 767px",
+      "changes": [
+        "Sidebar becomes bottom sheet or hamburger menu",
+        "Studio layout stacks vertically (canvas top, controls bottom sheet)",
+        "Gallery becomes single column",
+        "Touch targets minimum 44px",
+        "Gestures: pinch to zoom, swipe to change modes, long press for actions",
+        "Particle count reduced to 1500 max",
+        "Disable complex blur effects",
+        "Simplified animations"
+      ]
+    },
+    "tablet": {
+      "width": "768px - 1023px",
+      "changes": [
+        "Collapsible sidebar (icons only, expand on hover)",
+        "Studio split 70/30",
+        "Gallery 2 columns",
+        "Touch + mouse hybrid interactions",
+        "Medium particle count 3000"
+      ]
+    },
+    "desktop": {
+      "width": "1024px+",
+      "changes": [
+        "Full sidebar always visible",
+        "Studio split 60/40 with resizable divider",
+        "Gallery masonry 3-4 columns based on width",
+        "Full particle count 5000",
+        "All effects enabled",
+        "Custom cursor active"
+      ]
+    }
+  },
+
+  "performance_optimizations": {
+    "critical": [
+      "Use CSS transforms and opacity only for animations (GPU accelerated)",
+      "Apply will-change strategically before animations, remove after",
+      "Implement object pooling for particle system to avoid garbage collection",
+      "Use requestAnimationFrame for all animation loops with delta time",
+      "Debounce resize handlers at 100ms",
+      "Throttle scroll events to 16ms (60fps)",
+      "Use Intersection Observer for scroll-triggered animations",
+      "Lazy load gallery images with blur-up placeholder",
+      "Compress all assets to WebP with fallback",
+      "Implement virtual scrolling for large galleries (100+ items)",
+      "Use Web Workers for heavy audio analysis calculations",
+      "Implement code splitting with dynamic imports for heavy features",
+      "Monitor FPS and automatically reduce quality if below 55fps"
+    ],
+    "loading_strategy": {
+      "critical_css": "inline_above_fold",
+      "js": "async_non_critical",
+      "fonts": "preload_inter",
+      "images": "lazy_load_with_blur_placeholder",
+      "3d_assets": "load_after_first_interaction"
+    }
+  },
+
+  "judging_criteria_alignment": {
+    "creativity": {
+      "innovation": "First tool to combine real-time audio visualization with 3D particle physics and multi-sensory output",
+      "originality": "Unique synesthesia concept translating sound to sight with user-controlled artistic parameters",
+      "delight": "Surprising moments: party mode easter egg, magnetic buttons, 3D card tilts, confetti celebrations"
+    },
+    "innovation": {
+      "technical": "Web Audio API + Three.js + React integration with real-time performance",
+      "novelty": "Mode switching with particle morphing, capture and replay system, multi-format export",
+      " polish": "Professional-grade UI that feels like a native creative tool rather than a web app"
+    },
+    "cleverness": {
+      "prompt_engineering": "800+ prompts anticipated for full refinement (matches winning pattern)",
+      "architecture": "Modular, component-based structure with clean state management",
+      "optimization": "Performance-aware design that adapts to device capabilities",
+      "details": "Every interaction has thoughtful feedback: haptic-like visual responses, audio cues, smooth transitions"
+    }
+  },
+
+  "implementation_prompts": {
+    "phase_1_structure": "Create the project structure with React, Vite, Tailwind, and all dependencies. Set up the dark theme color system in Tailwind config with all custom colors, animations, and utilities.",
+    
+    "phase_2_layout": "Build the responsive layout shell: Hero section with all entrance animations, collapsible sidebar navigation with glassmorphism, and main content area with routing between Studio, Gallery, and Settings.",
+    
+    "phase_3_studio": "Implement the Studio workspace with 3D canvas container (Three.js setup), rotating gradient border, and loading states. Add the control deck with accordion sections for Color Harmonies, Mood Mixer, and Synesthesia Modes with all hover/click animations.",
+    
+    "phase_4_audio": "Integrate Web Audio API for microphone input, create analyzer for frequency data (bass/mid/treble), and connect to 3D particle system. Implement real-time reactivity with smooth interpolation.",
+    
+    "phase_5_features": "Build the capture system with shutter animation, gallery with masonry layout and scroll-triggered entrances, and export modal with progress animations and format options.",
+    
+    "phase_6_polish": "Add custom cursor, keyboard shortcuts, toast notifications, easter eggs, accessibility features, and final performance optimizations. Ensure 60fps across all animations.",
+    
+    "phase_7_testing": "Test on mobile, tablet, and desktop. Verify all responsive behaviors, touch gestures, and reduced motion preferences. Optimize particle counts for each device tier."
+  }
+}
